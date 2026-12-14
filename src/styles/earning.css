@@ -1,0 +1,203 @@
+/* Earning portfolio */
+.en-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.en-hero-badge {
+  width: 3.4rem;
+  height: 3.4rem;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  color: #c07a28;
+  background: linear-gradient(145deg, rgba(240, 160, 75, 0.22), rgba(95, 191, 74, 0.12));
+  border: 1px solid rgba(240, 160, 75, 0.28);
+}
+
+.en-total {
+  padding: 1.35rem 1.5rem;
+  margin-bottom: 1rem;
+  border-radius: var(--radius);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(95, 191, 74, 0.16), transparent 52%),
+    var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.en-total-kicker {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-deep);
+}
+
+.en-total-value {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.4vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  color: var(--text);
+  margin-top: 0.2rem;
+}
+
+.en-total-hint {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 650;
+  color: var(--text-muted);
+}
+
+.en-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.9rem;
+  margin-bottom: 1.15rem;
+}
+
+.en-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  padding: 1.3rem 1.35rem 1.2rem;
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s, background 0.2s;
+}
+
+.en-option:hover {
+  transform: translateY(-1px);
+  border-color: color-mix(in srgb, var(--en) 50%, var(--border));
+}
+
+.en-option.active {
+  border-color: var(--en);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--en) 16%, white), var(--bg-card) 70%);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--en) 18%, transparent), var(--shadow-md);
+}
+
+.en-option-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.12;
+  color: var(--text);
+}
+
+.en-option.active .en-option-title {
+  color: var(--en);
+}
+
+.en-option-hint {
+  margin-top: 0.25rem;
+  font-size: 0.88rem;
+  font-weight: 650;
+  color: var(--text-muted);
+}
+
+.en-option-amount {
+  margin-top: 0.85rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.en-option-share {
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+
+.en-form {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.en-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.en-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.15rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  box-shadow: var(--shadow);
+  animation: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.en-item-dot {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  background: var(--en, var(--accent));
+  flex-shrink: 0;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--en) 18%, transparent);
+}
+
+.en-item-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.en-item-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.en-item-amount {
+  margin-top: 0.15rem;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--accent-deep);
+}
+
+.en-chart-box {
+  height: 280px;
+}
+
+@media (max-width: 1100px) {
+  .en-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+  .en-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .en-form .hl-form-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}

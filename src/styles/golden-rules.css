@@ -1,0 +1,426 @@
+/* 5 Golden Rules */
+.gr-hero {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.gr-hero-badge {
+  width: 3.4rem;
+  height: 3.4rem;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  color: #c07a28;
+  background: linear-gradient(145deg, rgba(240, 160, 75, 0.22), rgba(95, 191, 74, 0.12));
+  border: 1px solid rgba(240, 160, 75, 0.28);
+}
+
+.gr-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.gr-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  text-align: left;
+  padding: 1.1rem 1.15rem;
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+}
+
+.gr-option:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.gr-option.active {
+  border-color: #e0af68;
+  background: linear-gradient(180deg, rgba(240, 160, 75, 0.14), var(--bg-card) 70%);
+  box-shadow: 0 0 0 3px rgba(240, 160, 75, 0.16), var(--shadow-md);
+}
+
+.gr-option-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.02rem, 1.7vw, 1.22rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.gr-option-hint {
+  font-size: 0.8rem;
+  font-weight: 650;
+  color: var(--text-muted);
+}
+
+.gr-option.active .gr-option-hint {
+  color: #c07a28;
+}
+
+.gr-option-range {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 650;
+  color: var(--text-dim);
+}
+
+.gr-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.gr-picker strong {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.gr-picker-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.gr-picker-field input,
+.gr-picker-field select {
+  min-width: 12rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-deep);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-weight: 650;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.92rem;
+}
+
+.gr-picker-field input:focus,
+.gr-picker-field select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.gr-composer {
+  margin-bottom: 1.15rem;
+  padding: 1.4rem 1.5rem 1.45rem;
+  background:
+    radial-gradient(circle at 0% 0%, rgba(240, 160, 75, 0.14), transparent 48%),
+    var(--bg-card);
+}
+
+.gr-composer-kicker {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #c07a28;
+  margin-bottom: 0.3rem;
+}
+
+.gr-composer-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin: 0;
+  color: var(--text);
+}
+
+.gr-composer-range {
+  margin: 0.25rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: var(--text-muted);
+}
+
+.gr-form {
+  display: flex;
+  gap: 0.8rem;
+  margin-top: 1.05rem;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+
+.gr-form-input {
+  flex: 1;
+  min-width: 220px;
+  padding: 1.1rem 1.25rem;
+  border-radius: var(--radius);
+  background: #fff;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.gr-form-input::placeholder {
+  color: var(--text-dim);
+  font-weight: 550;
+}
+
+.gr-form-input:focus {
+  outline: none;
+  border-color: #e0af68;
+  box-shadow: 0 0 0 4px rgba(240, 160, 75, 0.18), var(--shadow);
+}
+
+.gr-form-btn {
+  padding: 1.05rem 1.45rem;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.gr-form-btn:disabled,
+.gr-form-input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.gr-error {
+  margin-top: 0.7rem;
+  color: #c94444;
+  font-weight: 650;
+}
+
+.gr-hint {
+  margin-top: 0.7rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.gr-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.gr-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.15rem 1.2rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  box-shadow: var(--shadow);
+  animation: fadeUp 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gr-item.done {
+  background:
+    linear-gradient(90deg, color-mix(in srgb, var(--tick) 14%, white), transparent 52%),
+    var(--bg-card);
+}
+
+.gr-check {
+  position: relative;
+  width: 3.15rem;
+  height: 3.15rem;
+  border-radius: 50%;
+  border: 3px solid color-mix(in srgb, var(--tick) 45%, white);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #fff;
+  background: transparent;
+  transition: transform 0.2s, border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.gr-check:hover {
+  transform: scale(1.06);
+  border-color: var(--tick);
+}
+
+.gr-check.on {
+  background: var(--tick);
+  border-color: transparent;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--tick) 45%, transparent);
+  animation: grTickPop 0.45s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+.gr-check.on svg {
+  animation: grDraw 0.35s ease-out;
+}
+
+.gr-check-ring {
+  position: absolute;
+  inset: -7px;
+  border-radius: 50%;
+  border: 3px solid var(--tick);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.gr-item.burst .gr-check-ring {
+  animation: grBurst 0.65s ease-out;
+}
+
+.gr-text {
+  flex: 1;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.25rem, 2.4vw, 1.7rem);
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.gr-item.done .gr-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.gr-item-actions {
+  display: flex;
+  gap: 0.3rem;
+  flex-shrink: 0;
+}
+
+.gr-icon-btn {
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  border: 1px solid transparent;
+  transition: all 0.2s;
+}
+
+.gr-icon-btn:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.gr-icon-btn.danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.gr-icon-btn.danger:hover {
+  background: var(--danger);
+  color: #fff;
+}
+
+.gr-edit {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.gr-edit-input {
+  flex: 1;
+  min-width: 12rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid #e0af68;
+  background: var(--bg-deep);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 750;
+  color: var(--text);
+}
+
+.gr-edit-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(240, 160, 75, 0.2);
+}
+
+.gr-edit-save {
+  height: 2.5rem;
+  padding-inline: 1rem;
+}
+
+@keyframes grTickPop {
+  0% {
+    transform: scale(0.55) rotate(-18deg);
+  }
+  55% {
+    transform: scale(1.16) rotate(8deg);
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes grDraw {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes grBurst {
+  0% {
+    transform: scale(0.5);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.85);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1100px) {
+  .gr-options {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 800px) {
+  .gr-options {
+    grid-template-columns: 1fr;
+  }
+
+  .gr-form {
+    flex-direction: column;
+  }
+
+  .gr-form-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .gr-picker-field input,
+  .gr-picker-field select {
+    min-width: 0;
+    width: 100%;
+  }
+}
